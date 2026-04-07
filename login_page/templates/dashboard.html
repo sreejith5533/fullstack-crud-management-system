@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+      }
+
+      .container {
+        margin-top: 40px;
+      }
+
+      .card {
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+      }
+
+      .data-box {
+        background: #ffffff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .logout-btn {
+        float: right;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card">
+        <h2>Welcome {{ request.user.username }}</h2>
+
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger logout-btn w-100">
+            Logout
+          </button>
+        </form>
+        <div style="clear: both"></div>
+      </div>
+
+      <div class="card">
+        <h3>Add Data</h3>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <input
+              type="text"
+              name="phone"
+              class="form-control"
+              placeholder="Phone"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <input
+              type="text"
+              name="address"
+              class="form-control"
+              placeholder="Address"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Your Datas</h3>
+
+        {% for item in data %}
+        <div class="data-box">
+          <p><strong>Name:</strong> {{ item.user.username }}</p>
+          <p><strong>Mobile:</strong> {{ item.phone }}</p>
+          <p><strong>Address:</strong> {{ item.address }}</p>
+
+          <a href="{% url 'update' item.id %}" class="btn btn-sm btn-warning">
+            Edit
+          </a>
+
+          <a href="{% url 'delete' item.id %}" class="btn btn-sm btn-danger">
+            Delete
+          </a>
+        </div>
+        {% empty %}
+        <p>No data available.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
